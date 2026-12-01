@@ -127,7 +127,7 @@
         <legend><span class="ck-n">2</span><span data-t="b2">Hóspedes</span></legend>
         <p class="ck-ajuda" data-t="b2ajuda">A portaria pede o nome completo e o CPF de todos, inclusive de quem não fez a reserva.</p>
         <div class="ck-qtd">
-          <span data-t="quantos">Quantas pessoas, ao todo?</span>
+          <span data-t="quantos">Quantas pessoas, ao todo? (sem contar bebê)</span>
           <div class="ck-step">
             <button type="button" id="ck-menos" aria-label="menos">−</button>
             <output id="ck-num" aria-live="polite">1</output>
@@ -135,6 +135,17 @@
           </div>
         </div>
         <div id="ck-hospedes"></div>
+        <!-- 01/12/2026 (ordem dele): bebê = menos de 2 anos; não paga hóspede extra e não conta no limite -->
+        <div class="ck-qtd ck-qtd-bebe">
+          <span data-t="bebes">Bebê com menos de 2 anos?</span>
+          <div class="ck-step">
+            <button type="button" id="ck-bebe-menos" aria-label="menos">−</button>
+            <output id="ck-bebe-num" aria-live="polite">0</output>
+            <button type="button" id="ck-bebe-mais" aria-label="mais">+</button>
+          </div>
+        </div>
+        <p class="ck-ajuda ck-bebe-ajuda" data-t="bebesAjuda">Bebê com menos de 2 anos não paga hóspede extra e não conta no limite de pessoas do imóvel. A portaria pede só o nome.</p>
+        <div id="ck-bebes"></div>
         <label class="ck-campo ck-tel">
           <span data-t="tel">Celular (WhatsApp) do titular</span>
           <input type="tel" name="telefone" id="ck-tel" maxlength="25" inputmode="tel" autocomplete="off" placeholder="(82) 99999-9999" required>
@@ -233,6 +244,22 @@
         <input type="text" class="ck-pais" maxlength="40">
       </label>
       <label class="ck-aceite ck-menor-campo ck-larga" hidden><input type="checkbox" class="ck-menor"> <span data-t="menor">Menor de 18 anos</span></label>
+    </div>
+  </div>
+</template>
+
+<template id="ck-tpl-bebe">
+  <div class="ck-hosp ck-bebe">
+    <div class="ck-hosp-top"><b class="ck-hosp-n"></b></div>
+    <div class="ck-grid">
+      <label class="ck-campo ck-larga">
+        <span data-t="nome">Nome completo</span>
+        <input type="text" class="ck-nome" maxlength="80" autocomplete="off" autocapitalize="words" required>
+      </label>
+      <label class="ck-campo">
+        <span><span>CPF</span> <small data-t="cpfOpcional">(opcional, se o bebê já tiver)</small></span>
+        <input type="text" class="ck-doc" maxlength="14" inputmode="numeric" placeholder="000.000.000-00">
+      </label>
     </div>
   </div>
 </template>

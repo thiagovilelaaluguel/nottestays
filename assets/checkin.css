@@ -76,3 +76,8 @@
 .ck-clube-msg{margin:8px 0 0 30px;padding:10px 12px;border-left:3px solid var(--deep);background:rgba(15,31,48,.05);border-radius:4px;font-size:14px;line-height:1.45;color:var(--deep)}
 #ck-ok .ck-clube-msg{margin:12px 0 0}
 .ck-clube-msg[hidden]{display:none}
+
+/* 01/12/2026: contador de bebê (menos de 2 anos), fora do limite de pessoas */
+.ck-qtd-bebe{margin:20px 0 6px}
+.ck-bebe-ajuda{margin:0 0 4px;font-size:13.5px}
+.ck-bebe{background:#F7FAFC}

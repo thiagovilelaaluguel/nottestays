@@ -29,7 +29,9 @@
       b1: 'Sua reserva', imovel: 'Imóvel', escolha: 'Escolha…', chegada: 'Data de chegada', codigo: 'Número da reserva',
       opcional: '(se tiver à mão)', opcional2: '(opcional)', plataforma: 'Onde você reservou', direto: 'Direto com a Notte',
       b2: 'Hóspedes', b2ajuda: 'A portaria pede o nome completo e o CPF de todos, inclusive de quem não fez a reserva.',
-      quantos: 'Quantas pessoas, ao todo?', hospede: 'Hóspede {n}', titular: 'Hóspede 1 · titular', nome: 'Nome completo', doc: 'Documento',
+      quantos: 'Quantas pessoas, ao todo? (sem contar bebê)', hospede: 'Hóspede {n}',
+      bebes: 'Bebê com menos de 2 anos?', bebe: 'Bebê · menos de 2 anos', cpfOpcional: '(opcional, se o bebê já tiver)',
+      bebesAjuda: 'Bebê com menos de 2 anos não paga hóspede extra e não conta no limite de pessoas do imóvel. A portaria pede só o nome.', titular: 'Hóspede 1 · titular', nome: 'Nome completo', doc: 'Documento',
       passaporte: 'Passaporte (estrangeiro)', crianca: 'Criança sem CPF', numPass: 'Número do passaporte', pais: 'País',
       menor: 'Menor de 18 anos', tel: 'Celular (WhatsApp) do titular', eTel: 'Informe o celular com DDD.',
       b3: 'Chegada', hora: 'Hora prevista de chegada', tarde: 'Depois das 23h', naosei: 'Ainda não sei',
@@ -61,7 +63,9 @@
       b1: 'Your booking', imovel: 'Property', escolha: 'Choose…', chegada: 'Arrival date', codigo: 'Booking number',
       opcional: '(if you have it)', opcional2: '(optional)', plataforma: 'Where you booked', direto: 'Directly with Notte',
       b2: 'Guests', b2ajuda: 'The building requires the full name and ID of every guest, including those who did not book.',
-      quantos: 'How many people in total?', hospede: 'Guest {n}', titular: 'Guest 1 · main guest', nome: 'Full name', doc: 'Document',
+      quantos: 'How many people in total? (not counting babies)', hospede: 'Guest {n}',
+      bebes: 'Baby under 2?', bebe: 'Baby · under 2', cpfOpcional: '(optional, if the baby has one)',
+      bebesAjuda: 'A baby under 2 pays no extra-guest fee and does not count towards the property\'s guest limit. The front desk only needs the name.', titular: 'Guest 1 · main guest', nome: 'Full name', doc: 'Document',
       passaporte: 'Passport (foreign guest)', crianca: 'Child without CPF', numPass: 'Passport number', pais: 'Country',
       menor: 'Under 18', tel: 'Main guest mobile (WhatsApp)', eTel: 'Enter the mobile number with country code.',
       b3: 'Arrival', hora: 'Expected arrival time', tarde: 'After 11 p.m.', naosei: 'Not sure yet',
@@ -109,6 +113,7 @@
     $('#ck-enviar span').textContent = t('enviar');
     atualizarImovel();
     desenharHospedes();
+    if (typeof desenharBebes === 'function' && $('#ck-bebes')) desenharBebes();
   }
 
   // ---------- validações ----------
@@ -146,7 +151,7 @@
   var num = 1;
   var guardados = [];   // preserva o que já foi digitado ao trocar a quantidade
   function lerHospedes() {
-    return $$('.ck-hosp').map(function (h) {
+    return $$('#ck-hospedes .ck-hosp').map(function (h) {
       return { nome: $('.ck-nome', h).value, tipo: $('.ck-tipo', h).value, doc: $('.ck-doc', h).value, pais: $('.ck-pais', h).value, menor: $('.ck-menor', h).checked };
     });
   }
@@ -189,6 +194,34 @@
     doc.addEventListener('input', function () { if (tipo.value === 'CPF') doc.value = formatarCpf(doc.value); });
     ajustar();
   }
+  // ---------- bebês (01/12/2026, ordem dele) ----------
+  // Bebê = menos de 2 anos: não paga hóspede extra nem conta no limite do imóvel (fica fora do "max").
+  // Até 1 bebê, a regra da casa (New Time e ILOA, 02/11/2026). A portaria pede o nome; CPF só se tiver.
+  var MAX_BEBES = 1, numBebes = 0, bebesGuardados = [];
+  function lerBebes() { return $$('#ck-bebes .ck-bebe').map(function (b) { return { nome: $('.ck-nome', b).value, doc: $('.ck-doc', b).value }; }); }
+  function desenharBebes() {
+    lerBebes().forEach(function (b, i) { bebesGuardados[i] = b; });
+    var caixa = $('#ck-bebes'), tpl = $('#ck-tpl-bebe');
+    if (!caixa || !tpl) return;
+    caixa.innerHTML = '';
+    for (var i = 0; i < numBebes; i++) {
+      var frag = tpl.content.cloneNode(true), b = frag.querySelector('.ck-bebe');
+      $('.ck-hosp-n', b).textContent = t('bebe');
+      $$('[data-t]', b).forEach(function (el) { el.textContent = t(el.getAttribute('data-t')); });
+      var g = bebesGuardados[i];
+      if (g) { $('.ck-nome', b).value = g.nome; $('.ck-doc', b).value = g.doc; }
+      (function (doc) { doc.addEventListener('input', function () { doc.value = formatarCpf(doc.value); }); })($('.ck-doc', b));
+      caixa.appendChild(b);
+    }
+    $('#ck-bebe-num').textContent = String(numBebes);
+    $('#ck-bebe-menos').disabled = numBebes <= 0;
+    $('#ck-bebe-mais').disabled = numBebes >= MAX_BEBES;
+  }
+  if ($('#ck-bebe-menos')) {
+    $('#ck-bebe-menos').addEventListener('click', function () { if (numBebes > 0) { numBebes--; desenharBebes(); } });
+    $('#ck-bebe-mais').addEventListener('click', function () { if (numBebes < MAX_BEBES) { numBebes++; desenharBebes(); } });
+  }
+
   $('#ck-menos').addEventListener('click', function () { if (num > 1) { num--; desenharHospedes(); } });
   $('#ck-mais').addEventListener('click', function () { var im = IMOVEIS[imovelSel.value]; if (num < (im ? im.max : 6)) { num++; desenharHospedes(); } });
 
@@ -242,8 +275,8 @@
     var checkin = $('#ck-checkin').value;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(checkin)) falha($('#ck-checkin'), t('eData'));
     var hospedes = [], cpfs = {};
-    $$('.ck-hosp').forEach(function (h) {
-      var nome = $('.ck-nome', h).value.replace(/\s+/g, ' ').trim();
+    $$('#ck-hospedes .ck-hosp').forEach(function (h) {
+      var nome =$('.ck-nome', h).value.replace(/\s+/g, ' ').trim();
       var tipo = $('.ck-tipo', h).value, doc = $('.ck-doc', h).value.trim(), pais = $('.ck-pais', h).value.trim();
       if (!nomeValido(nome)) falha($('.ck-nome', h), t('eNome'));
       var item = { nome: nome, tipo: tipo };
@@ -260,7 +293,21 @@
       }
       hospedes.push(item);
     });
-    var tel = $('#ck-tel').value.replace(/\s+/g, ' ').trim();
+    // bebês: vão na mesma lista (a portaria precisa do nome), marcados; o "n" da reserva não os conta
+    var nPessoas = hospedes.length;
+    $$('#ck-bebes .ck-bebe').forEach(function (b) {
+      var nome = $('.ck-nome', b).value.replace(/\s+/g, ' ').trim(), doc = $('.ck-doc', b).value.trim();
+      if (!nomeValido(nome)) falha($('.ck-nome', b), t('eNome'));
+      var item = { nome: nome, tipo: 'Bebe', bebe: true, menor: true };
+      if (soDigitos(doc)) {
+        if (!cpfValido(doc)) falha($('.ck-doc', b), t('eCpf'));
+        else if (cpfs[soDigitos(doc)]) falha($('.ck-doc', b), t('eRepetido'));
+        cpfs[soDigitos(doc)] = 1;
+        item.doc = formatarCpf(doc);
+      }
+      hospedes.push(item);
+    });
+    var tel =$('#ck-tel').value.replace(/\s+/g, ' ').trim();
     var telDig = soDigitos(tel).length;
     if (telDig < 10 || telDig > 15) falha($('#ck-tel'), t('eTel'));
     var hora = $('#ck-hora').value;
@@ -279,7 +326,7 @@
       meta: {
         i: imovelSel.value, d: checkin,
         r: $('#ck-codigo').value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20),
-        p: $('#ck-plataforma').value, n: hospedes.length
+        p: $('#ck-plataforma').value, n: nPessoas
       },
       dados: { hospedes: hospedes, telefone: tel.slice(0, 25), carro: carro, hora: hora, obs: f.obs.value.trim().slice(0, 300), idioma: lang, enviadoEm: new Date().toISOString(),
         novidades: quer, novidadesEm: quer ? (nov.getAttribute('data-em') || new Date().toISOString()) : null },
