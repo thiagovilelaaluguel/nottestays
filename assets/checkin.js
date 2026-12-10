@@ -3,13 +3,19 @@
  * com a chave pública da Notte (RSA-OAEP 3072 + AES-GCM 256). Só o computador do painel tem a chave privada.
  * O destino (planilha Google privada) recebe só o texto cifrado + imóvel, data de chegada, número da reserva
  * e plataforma, que vão "colados" à cifra (dado adicional do AES-GCM): trocar um deles invalida a resposta.
- * Endereço: /checkin/?i=807  (opcionais: &r=<número da reserva> &d=AAAA-MM-DD &p=Booking|Airbnb &lang=en)
+ * Endereço: /checkin/?i=807  (opcionais: &r=<número da reserva> &d=AAAA-MM-DD &p=direto &lang=en)
+ * 10/12/2026 (ele: "Aprovo, faça"; hóspede viu "alerta de vírus"): o envio vai ao PRÓPRIO site (/api/checkin, que repassa
+ * ao recebedor Google); a página não fala mais com script.google.com, não tem redirecionamento no cabeçalho e o link do
+ * painel não leva mais "p=booking" (a plataforma sai do número da reserva). Sinais que antivírus ligam a golpe da Booking.
  */
 (function () {
   'use strict';
 
-  // Endereço do recebedor (Apps Script "exec"). Preenchido na ativação. Vazio = página avisa e não envia.
-  var DESTINO = 'https://script.google.com/macros/s/AKfycbwyM7rSBp7wrwce7NJymwL8S4BFSQBP7mJUC7qrIJ0sqGyXMmckYXpfdU0skimfp-P2/exec';
+  // endereço antigo (GitHub Pages) leva para o oficial (antes ficava num script no cabeçalho da página)
+  if (location.hostname.indexOf('github.io') > -1) { location.replace('https://nottestays.com.br' + location.pathname.replace('/nottestays', '') + location.search + location.hash); return; }
+
+  // Para onde vão os dados cifrados: a função do próprio site (api/checkin.js), que repassa ao recebedor.
+  var DESTINO = '/api/checkin';
   var CHAVE_PUBLICA = 'MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAqrAdXeAvMwxTTYPi0Mb2Mk45ZkHlb40Q8VvQ7p3AsUnu2z9rqSxrA0sPK+w9GOt9sv6kc2sDIFxh35SJVdiNElNgdndzOxfmtarTrwBdzMKFlasuVL5gQKWyzLQmJwkTVaGXeYSnDgJzWMXN53KQO70WmQvKPn/Xgg4uZdqCfdniVxYrWt8HqqQfME/G3LtnxMVNMWSKIB6x8oFbR0y0hKF9GANhC0H2Z71vnIGU5X6H3S3WM2SgdpT3+1KxdEh4s3Yv1OqL9SJbGhH/sH9kTKL524wlHY/Vype9/zsiDbVuSpSoGOThCHyeFk8amDQ0LGVKnxaSmYNDDbluGN3TB2Vz2hN5HSNn08dO+f3wzE8ZeIfAFKkmTHGnn6k+dxdVlu7TtmI+L/L+vZICMJdL3xou63aH3qyB3ZBCppSwTmSzbcJP6clSf0XzXxxlMvZ0a8b/IU19smvxX7xcGcxwmesBO9yEucjwUZQZl14fTJv/ggNQlXDQhCBEDq8HNtT/AgMBAAE=';
 
   var IMOVEIS = {
@@ -37,6 +43,7 @@
       b3: 'Chegada', hora: 'Hora prevista de chegada', tarde: 'Depois das 23h', naosei: 'Ainda não sei',
       carro: 'Vem de carro?', nao: 'Não', sim: 'Sim', placa: 'Placa', modelo: 'Modelo e cor', obs: 'Algo que devemos saber?',
       privT: 'Privacidade',
+      seguro: 'Este formulário nunca pede pagamento, cartão, senha ou código.', privLink: 'Política de privacidade',
       priv: 'Usamos estes dados só para liberar a sua entrada no condomínio (exigência da portaria) e para a segurança da estadia. Eles saem do seu celular cifrados e só a administração da Notte consegue ler. Não vendemos nem compartilhamos com mais ninguém além da portaria do prédio. Guardamos pelo tempo que a lei exige e depois apagamos. Para corrigir ou pedir a exclusão, fale com a gente pelo WhatsApp (82) 99129-9268. Base legal: execução do contrato de hospedagem (LGPD, art. 7º, V).',
       /* 03/11/2026, ele: "se ta na caixinha, coloca isso informando na mensagem que ela abre": a caixinha é a porta do Clube
          Notte. Sem falar em "reserva direta" nem em desconto aqui: o link deste formulário sai da conversa do Airbnb e da
@@ -71,6 +78,7 @@
       b3: 'Arrival', hora: 'Expected arrival time', tarde: 'After 11 p.m.', naosei: 'Not sure yet',
       carro: 'Coming by car?', nao: 'No', sim: 'Yes', placa: 'License plate', modelo: 'Model and color', obs: 'Anything we should know?',
       privT: 'Privacy',
+      seguro: 'This form never asks for payment, card details, passwords or codes.', privLink: 'Privacy policy',
       priv: 'We use these details only to register your entry with the building (a front desk requirement) and for the safety of your stay. They leave your phone encrypted and only Notte management can read them. We never sell or share them with anyone other than the building front desk. We keep them only as long as the law requires and then delete them. To correct or delete your data, message us on WhatsApp +55 82 99129-9268. Legal basis: performance of the lodging contract (Brazilian LGPD, art. 7, V).',
       priv2: 'If you tick the Clube Notte option, we will also use your mobile number to send Notte news and special conditions on WhatsApp. To opt out, just reply STOP. Legal basis for this part: your consent (Brazilian LGPD, art. 7, I).',
       novidades: 'I\'d like to join Clube Notte and get discounts on my next direct booking, plus news and special conditions on WhatsApp. To receive them, save our number +55 82 99129-9268 in your contacts.',
