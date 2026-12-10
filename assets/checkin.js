@@ -5,7 +5,7 @@
  * e plataforma, que vão "colados" à cifra (dado adicional do AES-GCM): trocar um deles invalida a resposta.
  * Endereço: /checkin/?i=807  (opcionais: &r=<número da reserva> &d=AAAA-MM-DD &p=direto &lang=en)
  * 10/12/2026 (ele: "Aprovo, faça"; hóspede viu "alerta de vírus"): o envio vai ao PRÓPRIO site (/api/checkin, que repassa
- * ao recebedor Google); a página não fala mais com script.google.com, não tem redirecionamento no cabeçalho e o link do
+ * ao recebedor); a página não fala mais direto com o Google, não tem redirecionamento no cabeçalho e o link do
  * painel não leva mais "p=booking" (a plataforma sai do número da reserva). Sinais que antivírus ligam a golpe da Booking.
  */
 (function () {
@@ -15,7 +15,7 @@
   if (location.hostname.indexOf('github.io') > -1) { location.replace('https://nottestays.com.br' + location.pathname.replace('/nottestays', '') + location.search + location.hash); return; }
 
   // Para onde vão os dados cifrados: a função do próprio site (api/checkin.js), que repassa ao recebedor.
-  var DESTINO = '/api/checkin';
+  var DESTINO = '/api/checkin/';   // com a barra: o site (vercel.json trailingSlash) redireciona o endereço sem ela
   var CHAVE_PUBLICA = 'MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAqrAdXeAvMwxTTYPi0Mb2Mk45ZkHlb40Q8VvQ7p3AsUnu2z9rqSxrA0sPK+w9GOt9sv6kc2sDIFxh35SJVdiNElNgdndzOxfmtarTrwBdzMKFlasuVL5gQKWyzLQmJwkTVaGXeYSnDgJzWMXN53KQO70WmQvKPn/Xgg4uZdqCfdniVxYrWt8HqqQfME/G3LtnxMVNMWSKIB6x8oFbR0y0hKF9GANhC0H2Z71vnIGU5X6H3S3WM2SgdpT3+1KxdEh4s3Yv1OqL9SJbGhH/sH9kTKL524wlHY/Vype9/zsiDbVuSpSoGOThCHyeFk8amDQ0LGVKnxaSmYNDDbluGN3TB2Vz2hN5HSNn08dO+f3wzE8ZeIfAFKkmTHGnn6k+dxdVlu7TtmI+L/L+vZICMJdL3xou63aH3qyB3ZBCppSwTmSzbcJP6clSf0XzXxxlMvZ0a8b/IU19smvxX7xcGcxwmesBO9yEucjwUZQZl14fTJv/ggNQlXDQhCBEDq8HNtT/AgMBAAE=';
 
   var IMOVEIS = {
