@@ -78,17 +78,17 @@
       id: 'sobre', rel: ['valores', 'lazer', 'reservar'], k: {},
       a: {
         pt: {
-          nt: 'O **New Time** fica na Pajuçara, em Maceió, de frente para o mar. Os studios 1303 e 1304 ficam no 13º andar, com vista lateral para o mar, cama queen e sofá-cama de casal (até 4 hóspedes). O prédio tem recepção 24 horas, rooftop com piscina de borda infinita, academia e três restaurantes. O studio 1302 abre em breve. [Ver a página](' + NT + ')',
+          nt: 'O **New Time** fica na Pajuçara, em Maceió, de frente para o mar. Os studios 1303 e 1304 ficam no 13º andar, com vista lateral para o mar, cama queen e sofá-cama de casal (até 4 hóspedes). O prédio tem recepção 24 horas, rooftop com piscina de borda infinita, academia e três restaurantes. O studio 1302 também já está disponível. [Ver a página](' + NT + ')',
           loft: 'O **Loft Residence** fica em Cruz das Almas, em Maceió, de frente para o mar. Os studios 607 (6º andar) e 807 (8º andar) têm janelas do piso ao teto com vista para o mar, cama de casal e sofá-cama (até 3 hóspedes). Os dois têm nota 5,0 e o selo Preferido dos hóspedes no Airbnb. [Ver a página](' + LOFT + ')',
           iloa: 'O **ILOA Residence** é um condomínio-resort na Barra de São Miguel, no litoral sul de Alagoas. O apartamento tem suíte de casal e dois quartos de solteiro, todos com ar-condicionado (até 6 hóspedes), cozinha completa e varanda com vista para o jardim. [Ver a página](' + ILOA + ')'
         },
         en: {
-          nt: '**New Time** is in Pajuçara, Maceió, right on the seafront. Studios 1303 and 1304 are on the 13th floor, with a side sea view, a queen bed and a double sofa bed (up to 4 guests). The building has a 24-hour reception, a rooftop infinity pool, a gym and three restaurants. Studio 1302 opens soon. [See the page](' + NT + ')',
+          nt: '**New Time** is in Pajuçara, Maceió, right on the seafront. Studios 1303 and 1304 are on the 13th floor, with a side sea view, a queen bed and a double sofa bed (up to 4 guests). The building has a 24-hour reception, a rooftop infinity pool, a gym and three restaurants. Studio 1302 is also available now. [See the page](' + NT + ')',
           loft: '**Loft Residence** is in Cruz das Almas, Maceió, facing the sea. Studios 607 (6th floor) and 807 (8th floor) have floor-to-ceiling windows with a sea view, a double bed and a sofa bed (up to 3 guests). Both are rated 5.0 and are Guest Favorites on Airbnb. [See the page](' + LOFT + ')',
           iloa: '**ILOA Residence** is a resort-style condo in Barra de São Miguel, on the south coast of Alagoas. The apartment has a double suite and two single bedrooms, all air-conditioned (up to 6 guests), a full kitchen and a balcony overlooking the garden. [See the page](' + ILOA + ')'
         },
         es: {
-          nt: '**New Time** está en Pajuçara, Maceió, frente al mar. Los studios 1303 y 1304 están en el piso 13, con vista lateral al mar, cama queen y sofá cama doble (hasta 4 huéspedes). El edificio tiene recepción 24 horas, rooftop con piscina infinita, gimnasio y tres restaurantes. El studio 1302 abre pronto. [Ver la página](' + NT + ')',
+          nt: '**New Time** está en Pajuçara, Maceió, frente al mar. Los studios 1303 y 1304 están en el piso 13, con vista lateral al mar, cama queen y sofá cama doble (hasta 4 huéspedes). El edificio tiene recepción 24 horas, rooftop con piscina infinita, gimnasio y tres restaurantes. El studio 1302 también ya está disponible. [Ver la página](' + NT + ')',
           loft: '**Loft Residence** está en Cruz das Almas, Maceió, frente al mar. Los studios 607 (piso 6) y 807 (piso 8) tienen ventanales de piso a techo con vista al mar, cama doble y sofá cama (hasta 3 huéspedes). Los dos tienen nota 5,0 y el sello Favorito de los huéspedes en Airbnb. [Ver la página](' + LOFT + ')',
           iloa: '**ILOA Residence** es un condominio tipo resort en Barra de São Miguel, en la costa sur de Alagoas. El departamento tiene suite doble y dos dormitorios simples, todos con aire acondicionado (hasta 6 huéspedes), cocina completa y balcón con vista al jardín. [Ver la página](' + ILOA + ')'
         }
@@ -589,9 +589,9 @@
         es: ['descuento', 'descuentos', 'semana', 'semanal', 'mes', 'mensual', 'estadia larga', 'larga estadia', 'largo plazo', 'un mes']
       },
       a: {
-        pt: 'Sim. No Airbnb, estadias de **7 noites ou mais** têm 10% de desconto, e de **28 noites ou mais**, 20%. Na Booking, há uma tarifa semanal com desconto, a partir de 7 noites, e uma tarifa não reembolsável mais barata. Pelas plataformas, a estadia vai até 30 noites; para um período maior, fale com a gente no WhatsApp.',
-        en: 'Yes. On Airbnb, stays of **7 nights or more** get 10% off, and stays of **28 nights or more** get 20% off. On Booking there is a discounted weekly rate from 7 nights, and a cheaper non-refundable rate. Through the platforms, stays go up to 30 nights; for a longer period, message us on WhatsApp.',
-        es: 'Sí. En Airbnb, las estadías de **7 noches o más** tienen 10% de descuento, y las de **28 noches o más**, 20%. En Booking hay una tarifa semanal con descuento, a partir de 7 noches, y una tarifa no reembolsable más barata. Por las plataformas, la estadía llega hasta 30 noches; para un período más largo, escríbenos por WhatsApp.'
+        pt: 'Sim. No Airbnb, estadias de **7 noites ou mais** têm 10% de desconto, e de **28 noites ou mais**, 22,5%. Na Booking, há uma tarifa semanal com desconto, a partir de 7 noites, e uma tarifa não reembolsável mais barata. Pelas plataformas, a estadia vai até 30 noites; para um período maior, fale com a gente no WhatsApp.',
+        en: 'Yes. On Airbnb, stays of **7 nights or more** get 10% off, and stays of **28 nights or more** get 22.5% off. On Booking there is a discounted weekly rate from 7 nights, and a cheaper non-refundable rate. Through the platforms, stays go up to 30 nights; for a longer period, message us on WhatsApp.',
+        es: 'Sí. En Airbnb, las estadías de **7 noches o más** tienen 10% de descuento, y las de **28 noches o más**, 22,5%. En Booking hay una tarifa semanal con descuento, a partir de 7 noches, y una tarifa no reembolsable más barata. Por las plataformas, la estadía llega hasta 30 noches; para un período más largo, escríbenos por WhatsApp.'
       }
     },
     {
