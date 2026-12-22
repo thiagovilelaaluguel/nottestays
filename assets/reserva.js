@@ -3,8 +3,9 @@
    Nada é cobrado aqui: a reserva só vale depois da confirmação pelo WhatsApp, e o Pix vai direto ao proprietário.
    Uso na página: <div class="rd" data-rd="1303,1304" data-root="../../"></div>
    02/11/2026: Clube Notte (15% no total, menos nas noites de réveillon e carnaval; o hóspede marca e a confirmação confere
-   na lista), pessoa extra no New Time (R$ 50) e no ILOA (R$ 40), 1 bebê grátis no New Time e no ILOA, regras de data do
-   réveillon e do carnaval (mesma conta do programa/reserva-direta-site.js). */
+   na lista), pessoa extra por noite (o valor vem do disponibilidade.json, campo "extra", tabela EXTRA do
+   programa/reserva-direta-site.js; em 11/12/2026: R$ 30 em todos), 1 bebê grátis no New Time e no
+   ILOA, regras de data do réveillon e do carnaval (mesma conta do programa/reserva-direta-site.js). */
 (function () {
   var WA = 'https://wa.me/5582991299268?text=';
   var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -78,6 +79,11 @@
 
     var resumo = el('div', 'rd-resumo'); resumo.setAttribute('aria-live', 'polite');
     caixa.appendChild(resumo);
+    /* 26/11/2026 (reserva direta toda pelo site, fase 1): "Reservar agora pelo site" só no imóvel com o contrato pronto
+       (dados.imoveis[id].direto, que o computador liga); o WhatsApp fica como segunda opção. As telas e o contrato
+       (assets/reserva-site.js e assets/contrato-site.js) só carregam no clique. */
+    var btnSite = el('button', 'btn sun block rd-site', 'Reservar agora pelo site'); btnSite.type = 'button'; btnSite.hidden = true;
+    caixa.appendChild(btnSite);
     var btn = el('a', 'btn sun block rd-pedir'); btn.target = '_blank'; btn.rel = 'noopener';
     btn.setAttribute('data-rd-pedido', '1');   // 23/11/2026: o contador da Notte conta este como "pedido", não como clique comum
     caixa.appendChild(btn);
@@ -199,6 +205,9 @@
     function desenharResumo() {
       resumo.innerHTML = '';
       regras.textContent = im().aviso || ''; regras.hidden = !im().aviso;
+      var temSite = !!(im().direto && window.fetch && window.crypto && window.crypto.subtle);
+      btnSite.hidden = !temSite || !st.ent || !st.sai;
+      btn.classList.toggle('sun', !temSite); btn.classList.toggle('rd-segunda', temSite);
       if (!st.ent || !st.sai) {
         resumo.appendChild(el('p', 'rd-vaz', 'Escolha a chegada e a saída para ver o valor.'));
         btn.setAttribute('aria-disabled', 'true'); btn.classList.add('off'); btn.removeAttribute('href');
@@ -232,6 +241,25 @@
       btn.removeAttribute('aria-disabled'); btn.classList.remove('off');
       btn.textContent = 'Pedir reserva pelo WhatsApp';
     }
+    function carregar(src) {
+      return new Promise(function (ok, falha) {
+        if (document.querySelector('script[data-rd-src="' + src + '"]')) return ok();
+        var s = document.createElement('script'); s.src = raiz + 'assets/' + src + '?v=' + encodeURIComponent(dados.geradoEm || '');
+        s.setAttribute('data-rd-src', src); s.onload = ok; s.onerror = falha; document.head.appendChild(s);
+      });
+    }
+    btnSite.addEventListener('click', function () {
+      if (!st.ent || !st.sai) return;
+      btnSite.disabled = true;
+      // 08/12/2026: o QR do Pix é opcional (se não carregar, fica o copia e cola)
+      carregar('contrato-site.js').then(function () { return carregar('reserva-site.js'); })
+        .then(function () { return carregar('qrcode-pix.js').catch(function () {}); }).then(function () {
+        btnSite.disabled = false;
+        window.NotteReservaSite.abrir(caixa, { id: st.id, im: im(), ent: st.ent, sai: st.sai, pessoas: st.pessoas, bebe: st.bebe, clubeVale: clubeVale(),
+          nomeInicial: (inN.value || '').trim(), pedidoWhatsApp: function () { return btn.getAttribute('href') || WA; } });
+        if (window.notteConta) { try { window.notteConta('pre-abriu', st.id); } catch (e) {} }
+      }, function () { btnSite.disabled = false; btnSite.hidden = true; });   // sem as telas novas: fica o WhatsApp
+    });
     btn.addEventListener('click', function (ev) {
       if (!btn.getAttribute('href')) { ev.preventDefault(); return; }
       if (window.va) window.va('event', { name: 'reserva-direta-pedido', data: { imovel: st.id } });
