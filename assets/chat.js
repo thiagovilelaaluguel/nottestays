@@ -272,9 +272,9 @@
         es: ['toalla', 'toallas', 'ropa de cama', 'sabanas', 'limpieza', 'almohada', 'limpio']
       },
       a: {
-        pt: 'Sim, roupas de cama e toalhas estão incluídas, e o imóvel passa por limpeza profissional a cada estadia, com enxoval trocado. Durante a estadia, dá para pedir limpeza extra com troca de enxoval, paga pelo hóspede: R$ 160 no New Time e R$ 130 no Loft Residence; no ILOA, consulte o valor pelo WhatsApp.',
-        en: 'Yes, bed linen and towels are included, and every home is professionally cleaned before each stay, with fresh linen. During your stay you can request an extra cleaning with fresh linen, paid by the guest: R$ 160 at New Time and R$ 130 at Loft Residence; for ILOA, ask us on WhatsApp.',
-        es: 'Sí, la ropa de cama y las toallas están incluidas, y el alojamiento recibe limpieza profesional en cada estadía, con ropa de cama cambiada. Durante la estadía puedes pedir una limpieza extra con cambio de ropa de cama, pagada por el huésped: R$ 160 en New Time y R$ 130 en Loft Residence; para ILOA, consulta el valor por WhatsApp.'
+        pt: 'Sim, roupas de cama e toalhas estão incluídas, e o imóvel passa por limpeza profissional a cada estadia, com enxoval trocado. Durante a estadia, dá para pedir limpeza extra com troca de enxoval, paga pelo hóspede: R$ 160 no New Time e R$ 140 no Loft Residence; no ILOA, consulte o valor pelo WhatsApp.',
+        en: 'Yes, bed linen and towels are included, and every home is professionally cleaned before each stay, with fresh linen. During your stay you can request an extra cleaning with fresh linen, paid by the guest: R$ 160 at New Time and R$ 140 at Loft Residence; for ILOA, ask us on WhatsApp.',
+        es: 'Sí, la ropa de cama y las toallas están incluidas, y el alojamiento recibe limpieza profesional en cada estadía, con ropa de cama cambiada. Durante la estadía puedes pedir una limpieza extra con cambio de ropa de cama, pagada por el huésped: R$ 160 en New Time y R$ 140 en Loft Residence; para ILOA, consulta el valor por WhatsApp.'
       }
     },
     {
@@ -589,9 +589,9 @@
         es: ['descuento', 'descuentos', 'semana', 'semanal', 'mes', 'mensual', 'estadia larga', 'larga estadia', 'largo plazo', 'un mes']
       },
       a: {
-        pt: 'Sim. No Airbnb, estadias de **7 noites ou mais** têm 10% de desconto, e de **28 noites ou mais**, 22,5%. Na Booking, há uma tarifa semanal com desconto, a partir de 7 noites, e uma tarifa não reembolsável mais barata. Pelas plataformas, a estadia vai até 30 noites; para um período maior, fale com a gente no WhatsApp.',
-        en: 'Yes. On Airbnb, stays of **7 nights or more** get 10% off, and stays of **28 nights or more** get 22.5% off. On Booking there is a discounted weekly rate from 7 nights, and a cheaper non-refundable rate. Through the platforms, stays go up to 30 nights; for a longer period, message us on WhatsApp.',
-        es: 'Sí. En Airbnb, las estadías de **7 noches o más** tienen 10% de descuento, y las de **28 noches o más**, 22,5%. En Booking hay una tarifa semanal con descuento, a partir de 7 noches, y una tarifa no reembolsable más barata. Por las plataformas, la estadía llega hasta 30 noches; para un período más largo, escríbenos por WhatsApp.'
+        pt: 'Sim. Reservando **direto pelo site**, você paga 10% menos que no Airbnb, **12% a partir de 7 noites** e **18% a partir de 28 noites** (fora do réveillon e do carnaval, em que ficam os 10%). O calendário da página do imóvel já mostra o total com o desconto. No Airbnb e na Booking também há desconto para estadias a partir de 7 noites, e o valor aparece lá. A estadia vai até 30 noites; para um período maior, fale com a gente no WhatsApp.',
+        en: 'Yes. Booking **directly on our website** costs 10% less than on Airbnb, **12% less from 7 nights** and **18% less from 28 nights** (except New Year\'s Eve and Carnival, when it stays at 10%). The calendar on the property page already shows the total with the discount. Airbnb and Booking also have discounts for stays from 7 nights, shown on their pages. Stays go up to 30 nights; for a longer period, message us on WhatsApp.',
+        es: 'Sí. Reservando **directo en nuestro sitio**, pagas 10% menos que en Airbnb, **12% menos a partir de 7 noches** y **18% menos a partir de 28 noches** (salvo Año Nuevo y Carnaval, en que queda el 10%). El calendario de la página del alojamiento ya muestra el total con el descuento. En Airbnb y en Booking también hay descuento para estadías a partir de 7 noches, y el valor aparece allí. La estadía llega hasta 30 noches; para un período más largo, escríbenos por WhatsApp.'
       }
     },
     {

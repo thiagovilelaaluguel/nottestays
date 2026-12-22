@@ -508,14 +508,18 @@ const txt = (s, max) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim().s
 
 /*
  * base({ id, im, ent, sai, pessoas, bebe, clube, clubeVale, hospede, idioma }) -> { predio, idioma, dados, total }
- *   im: a entrada do imóvel no disponibilidade.json (nome, predio, noites, clube, anuncio, extra)
+ *   im: a entrada do imóvel no disponibilidade.json (nome, predio, noites, clube, anuncio, extra, longa)
  *   hospede: { nome, nacionalidade, estadoCivil, profissao, documento, rg, endereco, whatsapp, email, ocupantes:[{nome, documento, idade}] }
  */
 function base({ id, im, ent, sai, pessoas, bebe, clubeVale, hospede = {}, idioma = 'pt' }) {
   const N = noitesEntre(ent, sai);
+  // 22/12/2026: estadia longa (7 ou 28 noites ou mais) usa a tabela da faixa, montada pelo reserva-direta-site.js
+  const faixa = (im.longa || []).filter(f => N.length >= f.de).pop() || null;
+  const da = (t, n, senao) => t && t[n] != null ? t[n] : senao;
   let anunciado = 0, cobrado = 0;
   for (const n of N) {
-    const direto = im.noites[n], cl = clubeVale && im.clube && im.clube[n] != null ? im.clube[n] : direto;
+    const direto = im.noites[n], normal = da(faixa && faixa.noites, n, direto);
+    const cl = clubeVale ? da(faixa && faixa.clube, n, da(im.clube, n, normal)) : normal;
     anunciado += (im.anuncio && im.anuncio[n] != null) ? im.anuncio[n] : Math.round(direto / 0.9);
     cobrado += cl;
   }
@@ -536,7 +540,7 @@ function base({ id, im, ent, sai, pessoas, bebe, clubeVale, hospede = {}, idioma
     ocupantes: oc,
     periodo: { entrada: ent, saida: sai },
     valores: { diarias: anunciado, acrescimo, total, totalExtenso: extenso(total, 'pt') },
-    desconto: { direta: true, clubePercentual: clubeVale ? 15 : null, valor: anunciado - cobrado },
+    desconto: { direta: true, clubePercentual: clubeVale ? (faixa ? faixa.clubeDesconto : 15) : null, valor: anunciado - cobrado },
     // 22/12/2026: item 9 não sai mais em branco (a cláusula 5.1 diz que o mínimo fica registrado ali). Sem as regras lidas do
     // Airbnb, a estadia mínima continua em branco (não inventa).
     especial: { estadiaMinima: im.regras ? (minimo > 2 ? minimo + ' noites' : 'não se aplica') : null, outras: bebe ? '1 bebê de até 2 anos, sem custo.' : 'nenhuma' },

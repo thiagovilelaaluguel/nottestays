@@ -6,7 +6,7 @@
    02/11/2026: Clube Notte (15% no total, menos nas noites de réveillon e carnaval; o hóspede marca e a confirmação confere
    na lista), pessoa extra por noite (o valor vem do disponibilidade.json, campo "extra", tabela EXTRA do
    programa/reserva-direta-site.js; em 11/12/2026: R$ 30 em todos), 1 bebê grátis no New Time e no
-   ILOA, regras de data do réveillon e do carnaval (mesma conta do programa/reserva-direta-site.js). */
+   ILOA, 22/12/2026: estadia longa (7 e 28 noites ou mais, tabelas prontas em "longa"), regras de data do réveillon e do carnaval (mesma conta do programa/reserva-direta-site.js). */
 (function () {
   var WA = 'https://wa.me/5582991299268?text=';
   var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -32,6 +32,9 @@
     topo.appendChild(el('span', 'eyebrow', 'Reserva direta'));
     topo.appendChild(el('h3', 'rd-titulo', 'Reserve direto e pague ' + dados.desconto + '% menos'));
     var lede = el('p', 'rd-lede'); topo.appendChild(lede);
+    // 22/12/2026: diz os percentuais de estadia longa que vêm do computador ("7 noites ou mais: 12%...")
+    var LONGA = dados.imoveis[ids[0]].longa || [];
+    var LEDE_LONGA = LONGA.length ? ' Estadias mais longas têm desconto maior: ' + LONGA.map(function (f) { return f.desconto + '% a partir de ' + f.de + ' noites'; }).join(' e ') + ' (fora do réveillon e do carnaval).' : '';
     var LEDE = 'Mesmo imóvel e mesmo cuidado, sem a taxa das plataformas. ', LEDE_CLUBE = (dados.descontoClube ? ' Quem é do Clube Notte tem descontos exclusivos, conforme as datas.' : '');   /* 23/11/2026: sem percentual fixo (correção dele de 19/11) */
     caixa.appendChild(topo);
 
@@ -91,7 +94,7 @@
     var nota = el('p', 'rd-nota'); caixa.appendChild(nota);
     // 22/12/2026 (texto aprovado por ele): o imóvel com a contratação pelo site ligada diz como é nele; os outros ficam como antes
     function textos(temSite) {
-      lede.textContent = LEDE + (temSite ? 'Escolha as datas, aceite o contrato e pague por Pix aqui mesmo.' : 'Escolha as datas, e a gente confirma pelo WhatsApp.') + LEDE_CLUBE;
+      lede.textContent = LEDE + (temSite ? 'Escolha as datas, aceite o contrato e pague por Pix aqui mesmo.' : 'Escolha as datas, e a gente confirma pelo WhatsApp.') + LEDE_LONGA + LEDE_CLUBE;
       nota.textContent = (temSite ? 'A reserva vale quando o Pix cai na conta do proprietário do imóvel. A confirmação e o contrato chegam por e-mail. Se preferir, peça pelo WhatsApp.'
         : 'A reserva só vale depois da nossa confirmação pelo WhatsApp. O pagamento é por Pix, direto na conta do proprietário do imóvel, e você recebe o contrato de locação por temporada.') +
         ' Preços atualizados em ' + curta(dados.hoje) + '; podem mudar até a confirmação.';
@@ -111,7 +114,12 @@
     // 05/11/2026, ordem dele: Clube só em reserva de 2 noites ou mais (às vezes abrimos exceção de 1 noite: aí vale o desconto normal)
     function noitesEscolhidas() { var k = 0; if (st.ent && st.sai) for (var x = st.ent; x < st.sai; x = mais(x, 1)) k++; return k; }
     function clubeVale() { return st.clube && !(st.ent && st.sai && noitesEscolhidas() < 2); }
-    function preco(n) { var c = clubeVale() && im().clube; return c && c[n] != null ? c[n] : im().noites[n]; }
+    // 22/12/2026: faixa de estadia longa que as datas escolhidas alcançam (a tabela já vem pronta), ou null
+    function faixa() { var k = noitesEscolhidas(), f = null; (im().longa || []).forEach(function (x) { if (k >= x.de) f = x; }); return f; }
+    function da(t, n, senao) { return t && t[n] != null ? t[n] : senao; }
+    function precoNormal(n) { var f = faixa(); return da(f && f.noites, n, im().noites[n]); }
+    function preco(n) { var f = faixa(); return clubeVale() ? da(f && f.clube, n, da(im().clube, n, precoNormal(n))) : precoNormal(n); }
+    function especial(n) { return !!(DT && (DT.semClube || []).some(function (p) { return n >= p[0] && n <= p[1]; })); }
     // réveillon e carnaval (mesma regra do programa): devolve o motivo do bloqueio ou null
     // 05/11/2026: com as regras do Airbnb do imóvel (noites mínimas de quem chega no dia e dias sem chegada), valem só elas
     function rg() { return im().regras || null; }
@@ -146,11 +154,11 @@
       return n >= minEntrada(st.ent) && n <= im().maximoNoites && !regraDatas(st.ent, s);
     }
     function total() {
-      var t = 0, base = 0, n = 0;
-      for (var d = st.ent; d < st.sai; d = mais(d, 1)) { t += preco(d); base += im().noites[d]; n++; }
+      var t = 0, base = 0, curta = 0, n = 0, esp = false;
+      for (var d = st.ent; d < st.sai; d = mais(d, 1)) { t += preco(d); base += precoNormal(d); curta += im().noites[d]; if (especial(d)) esp = true; n++; }
       var ex = im().extra, extra = 0;
       if (ex && st.pessoas > ex.acimaDe) extra = (st.pessoas - ex.acimaDe) * ex.porNoite * n;
-      return { noites: n, diarias: t, clube: base - t, extra: extra, total: t + extra };
+      return { noites: n, diarias: t, clube: base - t, longa: curta - base, faixa: faixa(), especial: esp, extra: extra, total: t + extra };
     }
 
     function desenhar() {
@@ -226,13 +234,15 @@
       var l1 = el('p', 'rd-linha'); l1.appendChild(el('span', null, i.nome + ' · ' + curta(st.ent) + ' a ' + curta(st.sai) + ' · ' + t.noites + (t.noites === 1 ? ' noite' : ' noites')));
       resumo.appendChild(l1);
       function linha(txt, val) { var p = el('p', 'rd-linha'); p.appendChild(el('span', null, txt)); if (val != null) p.appendChild(el('span', null, val)); resumo.appendChild(p); }
-      if (t.extra || t.clube) {
-        linha('Diárias com ' + dados.desconto + '% de desconto', reais(t.diarias + t.clube));
-        if (t.clube) linha('Clube Notte (mais ' + (dados.descontoClube - dados.desconto) + '%)', '− ' + reais(t.clube));
+      var f = t.faixa, dNormal = f ? f.desconto : dados.desconto, dClube = f ? f.clubeDesconto : dados.descontoClube;
+      if (t.extra || t.clube || f) {
+        linha('Diárias com ' + dNormal + '% de desconto' + (f ? ' (' + f.de + ' noites ou mais)' : ''), reais(t.diarias + t.clube));
+        if (t.clube) linha('Clube Notte (mais ' + (dClube - dNormal) + '%)', '− ' + reais(t.clube));
         if (t.extra) { var ex = im().extra; linha('Pessoa extra: ' + (st.pessoas - ex.acimaDe) + ' × R$ ' + ex.porNoite + ' × ' + t.noites + (t.noites === 1 ? ' noite' : ' noites'), '+ ' + reais(t.extra)); }
       }
-      if (st.clube && !t.clube) linha(t.noites < 2 ? 'O desconto do Clube vale em reservas de 2 noites ou mais; nesta vale o desconto normal de ' + dados.desconto + '%.'
-        : 'Nas noites de réveillon e carnaval vale o desconto normal de ' + dados.desconto + '%.');
+      if (st.clube && t.noites < 2) linha('O desconto do Clube vale em reservas de 2 noites ou mais; nesta vale o desconto normal de ' + dados.desconto + '%.');
+      else if (t.especial && (st.clube || f)) linha('Nas noites de réveillon e carnaval vale o desconto normal de ' + dados.desconto + '%.');
+      if (t.longa > 0) linha('Por ficar ' + f.de + ' noites ou mais, você economiza mais ' + reais(t.longa) + ' (já incluído acima).');
       if (st.bebe) linha('1 bebê, sem custo');
       var lt = el('p', 'rd-total'); lt.appendChild(el('span', null, 'Total direto')); lt.appendChild(el('b', null, reais(t.total))); resumo.appendChild(lt);
       var nome = (inN.value || '').trim();
