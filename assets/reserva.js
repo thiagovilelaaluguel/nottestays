@@ -1,6 +1,7 @@
 /* Reserva direta (24/10/2026, fase 1): calendário com as noites livres e o preço direto (10% abaixo do Airbnb), e o
    pedido pelo WhatsApp. Lê reserva/disponibilidade.json, montado pelo computador (programa/reserva-direta-site.js).
-   Nada é cobrado aqui: a reserva só vale depois da confirmação pelo WhatsApp, e o Pix vai direto ao proprietário.
+   Sem "direto" no imóvel, nada é cobrado aqui: a reserva só vale depois da confirmação pelo WhatsApp. Com "direto" (contratação
+   pelo site ligada), o texto muda: contrato e Pix na página. O Pix vai sempre direto ao proprietário.
    Uso na página: <div class="rd" data-rd="1303,1304" data-root="../../"></div>
    02/11/2026: Clube Notte (15% no total, menos nas noites de réveillon e carnaval; o hóspede marca e a confirmação confere
    na lista), pessoa extra por noite (o valor vem do disponibilidade.json, campo "extra", tabela EXTRA do
@@ -30,8 +31,8 @@
     var topo = el('div', 'rd-topo');
     topo.appendChild(el('span', 'eyebrow', 'Reserva direta'));
     topo.appendChild(el('h3', 'rd-titulo', 'Reserve direto e pague ' + dados.desconto + '% menos'));
-    topo.appendChild(el('p', 'rd-lede', 'Mesmo imóvel e mesmo cuidado, sem a taxa das plataformas. Escolha as datas, e a gente confirma pelo WhatsApp.' +
-      (dados.descontoClube ? ' Quem é do Clube Notte tem descontos exclusivos, conforme as datas.' : '')));   /* 23/11/2026: sem percentual fixo (correção dele de 19/11) */
+    var lede = el('p', 'rd-lede'); topo.appendChild(lede);
+    var LEDE = 'Mesmo imóvel e mesmo cuidado, sem a taxa das plataformas. ', LEDE_CLUBE = (dados.descontoClube ? ' Quem é do Clube Notte tem descontos exclusivos, conforme as datas.' : '');   /* 23/11/2026: sem percentual fixo (correção dele de 19/11) */
     caixa.appendChild(topo);
 
     var unidades = el('div', 'rd-unidades');
@@ -87,8 +88,14 @@
     var btn = el('a', 'btn sun block rd-pedir'); btn.target = '_blank'; btn.rel = 'noopener';
     btn.setAttribute('data-rd-pedido', '1');   // 23/11/2026: o contador da Notte conta este como "pedido", não como clique comum
     caixa.appendChild(btn);
-    var nota = el('p', 'rd-nota', 'A reserva só vale depois da nossa confirmação pelo WhatsApp. O pagamento é por Pix, direto na conta do proprietário do imóvel, e você recebe o contrato de locação por temporada. Preços atualizados em ' + curta(dados.hoje) + '; podem mudar até a confirmação.');
-    caixa.appendChild(nota);
+    var nota = el('p', 'rd-nota'); caixa.appendChild(nota);
+    // 22/12/2026 (texto aprovado por ele): o imóvel com a contratação pelo site ligada diz como é nele; os outros ficam como antes
+    function textos(temSite) {
+      lede.textContent = LEDE + (temSite ? 'Escolha as datas, aceite o contrato e pague por Pix aqui mesmo.' : 'Escolha as datas, e a gente confirma pelo WhatsApp.') + LEDE_CLUBE;
+      nota.textContent = (temSite ? 'A reserva vale quando o Pix cai na conta do proprietário do imóvel. A confirmação e o contrato chegam por e-mail. Se preferir, peça pelo WhatsApp.'
+        : 'A reserva só vale depois da nossa confirmação pelo WhatsApp. O pagamento é por Pix, direto na conta do proprietário do imóvel, e você recebe o contrato de locação por temporada.') +
+        ' Preços atualizados em ' + curta(dados.hoje) + '; podem mudar até a confirmação.';
+    }
 
     ant.addEventListener('click', function () { st.mes = mesDe(st.mes, -1); desenhar(); });
     prox.addEventListener('click', function () { st.mes = mesDe(st.mes, 1); desenhar(); });
@@ -206,6 +213,7 @@
       resumo.innerHTML = '';
       regras.textContent = im().aviso || ''; regras.hidden = !im().aviso;
       var temSite = !!(im().direto && window.fetch && window.crypto && window.crypto.subtle);
+      textos(temSite);
       btnSite.hidden = !temSite || !st.ent || !st.sai;
       btn.classList.toggle('sun', !temSite); btn.classList.toggle('rd-segunda', temSite);
       if (!st.ent || !st.sai) {
