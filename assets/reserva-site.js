@@ -24,7 +24,8 @@
     pt: {
       passo1: 'Seus dados para o contrato', passo2: 'Código enviado ao seu e-mail', passo3: 'Contrato de locação', passo4: 'Pagamento por Pix',
       idioma: 'Idioma do contrato', nome: 'Nome completo', documento: 'CPF (ou passaporte, se estrangeiro)', nacionalidade: 'Nacionalidade',
-      estadoCivil: 'Estado civil', profissao: 'Profissão', endereco: 'Endereço completo (rua, número, cidade, estado, país)', whatsapp: 'WhatsApp com DDD',
+      estadoCivil: 'Estado civil', profissao: 'Profissão', endereco: 'Endereço',
+      rua: 'Rua ou avenida', numero: 'Número', complemento: 'Complemento', bairro: 'Bairro', cidade: 'Cidade', uf: 'Estado', cep: 'CEP', pais: 'País', whatsapp: 'WhatsApp com DDD',
       email: 'E-mail (o código chega nele)', ocupantes: 'Quem mais vai se hospedar', ocNome: 'Nome completo', ocDoc: 'CPF ou documento', ocIdade: 'Idade (se criança)',
       continuar: 'Continuar: receber o código', voltar: 'Voltar', obrig: 'Preencha os campos marcados.', emailRuim: 'Confira o e-mail.',
       enviando: 'Conferindo as datas…', codigoTxt: 'Mandamos um código de 6 números para {email}. Ele vale por 30 minutos.',
@@ -45,7 +46,8 @@
     es: {
       passo1: 'Sus datos para el contrato', passo2: 'Código enviado a su e-mail', passo3: 'Contrato de alquiler', passo4: 'Pago por Pix',
       idioma: 'Idioma del contrato', nome: 'Nombre completo', documento: 'Pasaporte o documento de identidad', nacionalidade: 'Nacionalidad',
-      estadoCivil: 'Estado civil', profissao: 'Profesión', endereco: 'Domicilio completo (calle, número, ciudad, provincia, país)', whatsapp: 'WhatsApp con código de país',
+      estadoCivil: 'Estado civil', profissao: 'Profesión', endereco: 'Domicilio',
+      rua: 'Calle', numero: 'Número', complemento: 'Piso / depto.', bairro: 'Barrio', cidade: 'Ciudad', uf: 'Provincia', cep: 'Código postal', pais: 'País', whatsapp: 'WhatsApp con código de país',
       email: 'E-mail (el código llega allí)', ocupantes: 'Quién más se va a hospedar', ocNome: 'Nombre completo', ocDoc: 'Documento', ocIdade: 'Edad (si es niño)',
       continuar: 'Continuar: recibir el código', voltar: 'Volver', obrig: 'Complete los campos marcados.', emailRuim: 'Revise el e-mail.',
       enviando: 'Verificando las fechas…', codigoTxt: 'Enviamos un código de 6 números a {email}. Vale por 30 minutos.',
@@ -67,7 +69,8 @@
     en: {
       passo1: 'Your details for the contract', passo2: 'Code sent to your e-mail', passo3: 'Rental contract', passo4: 'Payment by Pix',
       idioma: 'Contract language', nome: 'Full name', documento: 'Passport or ID (CPF if Brazilian)', nacionalidade: 'Nationality',
-      estadoCivil: 'Marital status', profissao: 'Occupation', endereco: 'Full address (street, number, city, state, country)', whatsapp: 'WhatsApp with country code',
+      estadoCivil: 'Marital status', profissao: 'Occupation', endereco: 'Address',
+      rua: 'Street', numero: 'Number', complemento: 'Apt / unit', bairro: 'District', cidade: 'City', uf: 'State', cep: 'Postal code', pais: 'Country', whatsapp: 'WhatsApp with country code',
       email: 'E-mail (the code is sent there)', ocupantes: 'Who else is staying', ocNome: 'Full name', ocDoc: 'Passport or ID', ocIdade: 'Age (if a child)',
       continuar: 'Continue: get the code', voltar: 'Back', obrig: 'Please fill in the highlighted fields.', emailRuim: 'Please check the e-mail.',
       enviando: 'Checking the dates…', codigoTxt: 'We sent a 6-digit code to {email}. It is valid for 30 minutes.',
@@ -144,20 +147,27 @@
       var lg = el('div', 'rs-idioma'); lg.appendChild(el('span', null, t().idioma));
       [['pt', 'Português'], ['es', 'Español'], ['en', 'English']].forEach(function (x) {
         var b = el('button', 'rd-un', x[1]); b.type = 'button'; b.setAttribute('aria-pressed', L === x[0] ? 'true' : 'false');
-        b.addEventListener('click', function () { guardar(); L = x[0]; passo1(); }); lg.appendChild(b);
+        b.addEventListener('click', function () { guardar(); if (!estado.rua && !estado.cidade) estado.pais = null; /* o "Brasil" já preenchido não segue para outro idioma */ L = x[0]; passo1(); }); lg.appendChild(b);
       });
       box.appendChild(lg);
       var f = el('form', 'rs-form'); f.noValidate = true;
       var campos = [['nome', 'name', 80], ['documento', 'off', 30], ['nacionalidade', 'country-name', 40], ['estadoCivil', 'off', 30], ['profissao', 'organization-title', 50],
-        ['endereco', 'street-address', 160], ['whatsapp', 'tel', 30], ['email', 'email', 120]];
+        ['whatsapp', 'tel', 30], ['email', 'email', 120],
+        // 23/12/2026, pedido dele depois do teste no 1304: o endereço em blocos (4º item: false = pode ficar em branco)
+        ['rua', 'address-line1', 70], ['numero', 'off', 12], ['complemento', 'address-line2', 30, false], ['bairro', 'address-level3', 40, false],
+        ['cidade', 'address-level2', 50], ['uf', 'address-level1', 30], ['cep', 'postal-code', 12, L === 'pt'], ['pais', 'country-name', 40]];
+      var DO_ENDERECO = ['rua', 'numero', 'complemento', 'bairro', 'cidade', 'uf', 'cep', 'pais'];
+      var blocos = el('fieldset', 'rs-oc rs-end'); blocos.appendChild(el('legend', null, t().endereco));
       campos.forEach(function (c) {
-        var l = el('label', 'rd-campo rs-c-' + c[0]); l.appendChild(el('span', null, t()[c[0]] + ' *'));
-        var i = el('input'); i.name = c[0]; i.maxLength = c[2]; i.autocomplete = c[1]; i.required = true;
+        var l = el('label', 'rd-campo rs-c-' + c[0]); l.appendChild(el('span', null, t()[c[0]] + (c[3] === false ? '' : ' *')));
+        var i = el('input'); i.name = c[0]; i.maxLength = c[2]; i.autocomplete = c[1]; i.required = c[3] !== false;
         if (c[0] === 'email') i.type = 'email'; else if (c[0] === 'whatsapp') i.type = 'tel'; else i.type = 'text';
-        i.value = estado[c[0]] != null ? estado[c[0]] : (c[0] === 'nome' ? ctx.nomeInicial || '' : '');
+        if (c[0] === 'cep' && L === 'pt') i.inputMode = 'numeric';
+        i.value = estado[c[0]] != null ? estado[c[0]] : (c[0] === 'nome' ? ctx.nomeInicial || '' : c[0] === 'pais' && L === 'pt' ? 'Brasil' : '');
         i.addEventListener('input', function () { l.classList.remove('falta'); });
-        l.appendChild(i); f.appendChild(l);
+        l.appendChild(i); (DO_ENDERECO.indexOf(c[0]) >= 0 ? blocos : f).appendChild(l);
       });
+      f.appendChild(blocos);
       var extras = Math.max(0, ctx.pessoas - 1);
       if (extras) {
         var fs = el('fieldset', 'rs-oc'); fs.appendChild(el('legend', null, t().ocupantes));
@@ -177,13 +187,16 @@
       function guardar() {
         if (!f.elements) return;
         campos.forEach(function (c) { if (f.elements[c[0]]) estado[c[0]] = f.elements[c[0]].value.trim(); });
+        // o contrato continua com UM endereço, montado dos blocos: "Rua X, 10, apto 2, Bairro, Cidade/UF, CEP 00000-000, Brasil"
+        estado.endereco = [estado.rua, estado.numero, estado.complemento, estado.bairro, [estado.cidade, estado.uf].filter(Boolean).join('/'),
+          estado.cep ? (L === 'pt' ? 'CEP ' : '') + estado.cep : '', estado.pais].filter(Boolean).join(', ');
         estado.ocupantes = [];
         for (var k = 0; k < extras; k++) estado.ocupantes.push({ nome: (f.elements['oc' + k + '-nome'] || {}).value || '', documento: (f.elements['oc' + k + '-documento'] || {}).value || '',
           idade: (f.elements['oc' + k + '-idade'] || {}).value || '' });
       }
       f.addEventListener('submit', function (ev) {
         ev.preventDefault(); guardar();
-        var falta = campos.filter(function (c) { return !estado[c[0]]; });
+        var falta = campos.filter(function (c) { return c[3] !== false && !estado[c[0]]; });
         Array.prototype.forEach.call(f.querySelectorAll('.rd-campo'), function (l) { l.classList.remove('falta'); });
         falta.forEach(function (c) { f.querySelector('.rs-c-' + c[0]).classList.add('falta'); });
         if (falta.length) return erro(t().obrig);
@@ -192,7 +205,7 @@
         var b = window.NotteReserva.base({ id: ctx.id, im: ctx.im, ent: ctx.ent, sai: ctx.sai, pessoas: ctx.pessoas, bebe: ctx.bebe, clubeVale: ctx.clubeVale, hospede: estado, idioma: L });
         estado.base = b;
         var meta = { i: ctx.id, d: ctx.ent, r: 'pre', p: 'site', n: ctx.sai };
-        var hosp = {}; campos.forEach(function (c) { hosp[c[0]] = estado[c[0]]; }); hosp.ocupantes = estado.ocupantes || [];
+        var hosp = {}; campos.forEach(function (c) { hosp[c[0]] = estado[c[0]]; }); hosp.endereco = estado.endereco; hosp.ocupantes = estado.ocupantes || [];
         cifrar(meta, { v: 1, base: b, hospede: hosp, idioma: L, clube: !!ctx.clubeVale, bebe: ctx.bebe ? 1 : 0 })
           .then(function (pac) {
             return post({ pre: 'pedir', imovel: ctx.id, entrada: ctx.ent, saida: ctx.sai, pessoas: ctx.pessoas, valor: b.total, email: estado.email,
