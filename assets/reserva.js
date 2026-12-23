@@ -30,12 +30,12 @@
     caixa.innerHTML = '';
     var topo = el('div', 'rd-topo');
     topo.appendChild(el('span', 'eyebrow', 'Reserva direta'));
-    topo.appendChild(el('h3', 'rd-titulo', 'Reserve direto e pague ' + dados.desconto + '% menos'));
+    topo.appendChild(el('h3', 'rd-titulo', 'Reserve direto, sem a taxa da plataforma'));   // 23/12/2026, ordem dele: sem "10% menos" (em 7 noites o Airbnb também dá desconto e a diferença caía para 2%)
     var lede = el('p', 'rd-lede'); topo.appendChild(lede);
     // 22/12/2026: diz os percentuais de estadia longa que vêm do computador ("7 noites ou mais: 12%...")
     var LONGA = dados.imoveis[ids[0]].longa || [];
     var LEDE_LONGA = LONGA.length ? ' Estadias mais longas têm desconto maior: ' + LONGA.map(function (f) { return f.desconto + '% a partir de ' + f.de + ' noites'; }).join(' e ') + ' (fora do réveillon e do carnaval).' : '';
-    var LEDE = 'Mesmo imóvel e mesmo cuidado, sem a taxa das plataformas. ', LEDE_CLUBE = (dados.descontoClube ? ' Quem é do Clube Notte tem descontos exclusivos, conforme as datas.' : '');   /* 23/11/2026: sem percentual fixo (correção dele de 19/11) */
+    var LEDE = 'Mesmo imóvel e mesmo cuidado. ', LEDE_CLUBE = (dados.descontoClube ? ' Quem é do Clube Notte tem descontos exclusivos, conforme as datas.' : '');   /* 23/11/2026: sem percentual fixo (correção dele de 19/11) */
     caixa.appendChild(topo);
 
     var unidades = el('div', 'rd-unidades');
