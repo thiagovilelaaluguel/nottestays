@@ -522,9 +522,9 @@
         es: ['resenas', 'opiniones', 'calificacion', 'calificaciones', 'puntuacion', 'estrellas', 'comentarios']
       },
       a: {
-        pt: 'Loft Residence: nota 5,0 no Airbnb nos studios 607 e 807, com o selo Preferido dos hóspedes; na Booking, 9,6 (607) e 9,0 (807). New Time (studio 1303): 9,2 na Booking, com 32 avaliações, e 4,73 no Airbnb. Notas consultadas em outubro de 2026; as avaliações completas estão em cada anúncio.',
-        en: 'Loft Residence: rated 5.0 on Airbnb for studios 607 and 807, with the Guest Favorite badge; on Booking, 9.6 (607) and 9.0 (807). New Time (studio 1303): 9.2 on Booking from 32 reviews, and 4.73 on Airbnb. Ratings checked in October 2026; full reviews are on each listing.',
-        es: 'Loft Residence: nota 5,0 en Airbnb en los studios 607 y 807, con el sello Favorito de los huéspedes; en Booking, 9,6 (607) y 9,0 (807). New Time (studio 1303): 9,2 en Booking, con 32 reseñas, y 4,73 en Airbnb. Notas consultadas en octubre de 2026; las reseñas completas están en cada anuncio.'
+        pt: 'Loft Residence: nota 5,0 no Airbnb nos studios 607 e 807, com o selo Preferido dos hóspedes; na Booking, 9,6 (607) e 9,4 (807). New Time (três studios): 9,4 na Booking, com 38 avaliações, e 4,89 no Airbnb, com 37. Médias das avaliações registradas até 22/12/2026; as avaliações completas estão em cada anúncio.',
+        en: 'Loft Residence: rated 5.0 on Airbnb for studios 607 and 807, with the Guest Favorite badge; on Booking, 9.6 (607) and 9.4 (807). New Time (three studios): 9.4 on Booking from 38 reviews, and 4.89 on Airbnb from 37. Averages of reviews recorded up to 22/12/2026 (day/month/year); full reviews are on each listing.',
+        es: 'Loft Residence: nota 5,0 en Airbnb en los studios 607 y 807, con el sello Favorito de los huéspedes; en Booking, 9,6 (607) y 9,4 (807). New Time (tres studios): 9,4 en Booking, con 38 reseñas, y 4,89 en Airbnb, con 37. Promedios de las reseñas registradas hasta el 22/12/2026; las reseñas completas están en cada anuncio.'
       }
     },
     {
