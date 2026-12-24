@@ -248,19 +248,19 @@
       },
       a: {
         pt: {
-          nt: 'Sim: Wi-Fi, ar-condicionado, smart TV e cortinas blackout. A senha do Wi-Fi vai pela conversa da reserva.',
-          loft: 'Sim: Wi-Fi, ar-condicionado e TV. A senha do Wi-Fi vai pela conversa da reserva.',
-          iloa: 'Sim: Wi-Fi, TV e ar-condicionado em todos os quartos. A senha do Wi-Fi vai pela conversa da reserva.'
+          nt: 'Sim: Wi-Fi, ar-condicionado, smart TV e cortinas blackout. Netflix e outros aplicativos funcionam com a sua própria conta; lembre de sair dela antes de ir embora. A senha do Wi-Fi vai pela conversa da reserva.',
+          loft: 'Sim: Wi-Fi, ar-condicionado e smart TV. Netflix e outros aplicativos funcionam com a sua própria conta; lembre de sair dela antes de ir embora. A senha do Wi-Fi vai pela conversa da reserva.',
+          iloa: 'Sim: Wi-Fi, smart TV e ar-condicionado em todos os quartos. Netflix e outros aplicativos funcionam com a sua própria conta; lembre de sair dela antes de ir embora. A senha do Wi-Fi vai pela conversa da reserva.'
         },
         en: {
-          nt: 'Yes: Wi-Fi, air conditioning, smart TV and blackout curtains. The Wi-Fi password is sent in the booking chat.',
-          loft: 'Yes: Wi-Fi, air conditioning and TV. The Wi-Fi password is sent in the booking chat.',
-          iloa: 'Yes: Wi-Fi, TV and air conditioning in every bedroom. The Wi-Fi password is sent in the booking chat.'
+          nt: 'Yes: Wi-Fi, air conditioning, smart TV and blackout curtains. Netflix and other apps work with your own account; remember to sign out before you leave. The Wi-Fi password is sent in the booking chat.',
+          loft: 'Yes: Wi-Fi, air conditioning and smart TV. Netflix and other apps work with your own account; remember to sign out before you leave. The Wi-Fi password is sent in the booking chat.',
+          iloa: 'Yes: Wi-Fi, smart TV and air conditioning in every bedroom. Netflix and other apps work with your own account; remember to sign out before you leave. The Wi-Fi password is sent in the booking chat.'
         },
         es: {
-          nt: 'Sí: wifi, aire acondicionado, smart TV y cortinas blackout. La contraseña del wifi va por el chat de la reserva.',
-          loft: 'Sí: wifi, aire acondicionado y TV. La contraseña del wifi va por el chat de la reserva.',
-          iloa: 'Sí: wifi, TV y aire acondicionado en todos los dormitorios. La contraseña del wifi va por el chat de la reserva.'
+          nt: 'Sí: wifi, aire acondicionado, smart TV y cortinas blackout. Netflix y otras aplicaciones funcionan con su propia cuenta; recuerde cerrar la sesión antes de irse. La contraseña del wifi va por el chat de la reserva.',
+          loft: 'Sí: wifi, aire acondicionado y smart TV. Netflix y otras aplicaciones funcionan con su propia cuenta; recuerde cerrar la sesión antes de irse. La contraseña del wifi va por el chat de la reserva.',
+          iloa: 'Sí: wifi, smart TV y aire acondicionado en todos los dormitorios. Netflix y otras aplicaciones funcionan con su propia cuenta; recuerde cerrar la sesión antes de irse. La contraseña del wifi va por el chat de la reserva.'
         }
       }
     },
@@ -457,9 +457,9 @@
         es: ['fiesta:3', 'fiestas:3', 'cumpleanos', 'evento', 'eventos', 'celebracion']
       },
       a: {
-        pt: 'Festas e eventos são proibidos em todos os imóveis. Visitas são aceitas, com documento de identidade para verificação e registro: no New Time, na recepção do edifício; no Loft Residence, na portaria; no ILOA, na recepção principal do condomínio.',
-        en: 'Parties and events are not allowed in any of our homes. Visitors are welcome with a photo ID for verification and registration: at New Time, at the building reception; at Loft Residence, at the gatehouse; at ILOA, at the condo\'s main reception.',
-        es: 'Las fiestas y los eventos están prohibidos en todos los alojamientos. Las visitas se aceptan, con documento de identidad para verificación y registro: en New Time, en la recepción del edificio; en Loft Residence, en la portería; en ILOA, en la recepción principal del condominio.'
+        pt: 'Festas e eventos são proibidos em todos os imóveis. Visitas são aceitas: avise a gente antes, com a foto do documento de identidade completo de quem vem, para avisarmos a portaria.',
+        en: 'Parties and events are not allowed in any of our homes. Visitors are welcome: please let us know in advance and send a photo of the visitor\'s full ID, so we can notify the front desk.',
+        es: 'Las fiestas y los eventos están prohibidos en todos los alojamientos. Las visitas se aceptan: avísenos antes y envíe la foto del documento de identidad completo de quien viene, para que avisemos a la portería.'
       }
     },
     {
@@ -470,9 +470,9 @@
         es: ['visita:3', 'visitas:3', 'visitante', 'visitantes', 'recibir amigos', 'traer amigos']
       },
       a: {
-        pt: { nt: 'Sim, visitas são aceitas, mediante documento de identidade para verificação e registro na recepção do edifício. Festas são proibidas.', loft: 'Sim, visitas são aceitas, mediante documento de identidade para verificação e registro na portaria. Festas são proibidas.', iloa: 'Sim, visitas são aceitas, mediante documento de identidade para verificação e registro na recepção principal do condomínio. Festas são proibidas.' },
-        en: { nt: 'Yes, visitors are welcome with a photo ID for verification and registration at the building reception. Parties are not allowed.', loft: 'Yes, visitors are welcome with a photo ID for verification and registration at the gatehouse. Parties are not allowed.', iloa: 'Yes, visitors are welcome with a photo ID for verification and registration at the condo\'s main reception. Parties are not allowed.' },
-        es: { nt: 'Sí, las visitas se aceptan con documento de identidad para verificación y registro en la recepción del edificio. Las fiestas están prohibidas.', loft: 'Sí, las visitas se aceptan con documento de identidad para verificación y registro en la portería. Las fiestas están prohibidas.', iloa: 'Sí, las visitas se aceptan con documento de identidad para verificación y registro en la recepción principal del condominio. Las fiestas están prohibidas.' }
+        pt: { nt: 'Sim, visitas são aceitas. Avise a gente antes, com a foto do documento de identidade completo de quem vem, para avisarmos a recepção do edifício. Festas são proibidas.', loft: 'Sim, visitas são aceitas. Avise a gente antes, com a foto do documento de identidade completo de quem vem, para avisarmos a portaria. Festas são proibidas.', iloa: 'Sim, visitas são aceitas. Avise a gente antes, com a foto do documento de identidade completo de quem vem, para avisarmos a recepção principal do condomínio. Festas são proibidas.' },
+        en: { nt: 'Yes, visitors are welcome. Please let us know in advance and send a photo of the visitor\'s full ID, so we can notify the building reception. Parties are not allowed.', loft: 'Yes, visitors are welcome. Please let us know in advance and send a photo of the visitor\'s full ID, so we can notify the gatehouse. Parties are not allowed.', iloa: 'Yes, visitors are welcome. Please let us know in advance and send a photo of the visitor\'s full ID, so we can notify the condo\'s main reception. Parties are not allowed.' },
+        es: { nt: 'Sí, las visitas se aceptan. Avísenos antes y envíe la foto del documento de identidad completo de quien viene, para que avisemos a la recepción del edificio. Las fiestas están prohibidas.', loft: 'Sí, las visitas se aceptan. Avísenos antes y envíe la foto del documento de identidad completo de quien viene, para que avisemos a la portería. Las fiestas están prohibidas.', iloa: 'Sí, las visitas se aceptan. Avísenos antes y envíe la foto del documento de identidad completo de quien viene, para que avisemos a la recepción principal del condominio. Las fiestas están prohibidas.' }
       }
     },
     {

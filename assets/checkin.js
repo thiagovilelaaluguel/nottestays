@@ -39,7 +39,7 @@
       bebes: 'Bebê com menos de 2 anos?', bebe: 'Bebê · menos de 2 anos', cpfOpcional: '(opcional, se o bebê já tiver)',
       bebesAjuda: 'Bebê com menos de 2 anos não paga hóspede extra e não conta no limite de pessoas do imóvel. A portaria pede só o nome.', titular: 'Hóspede 1 · titular', nome: 'Nome completo', doc: 'Documento',
       passaporte: 'Passaporte (estrangeiro)', crianca: 'Criança sem CPF', numPass: 'Número do passaporte', pais: 'País',
-      menor: 'Menor de 18 anos', tel: 'Celular (WhatsApp) do titular', eTel: 'Informe o celular com DDD.',
+      menor: 'Menor de 18 anos', tel: 'Celular (WhatsApp) do titular', telClube: 'Celular (WhatsApp) para receber as novidades do Clube', eTel: 'Informe o celular com DDD.',
       b3: 'Chegada', hora: 'Hora prevista de chegada', tarde: 'Depois das 23h', naosei: 'Ainda não sei',
       carro: 'Vem de carro?', nao: 'Não', sim: 'Sim', placa: 'Placa', modelo: 'Modelo e cor', obs: 'Algo que devemos saber?',
       privT: 'Privacidade',
@@ -74,7 +74,7 @@
       bebes: 'Baby under 2?', bebe: 'Baby · under 2', cpfOpcional: '(optional, if the baby has one)',
       bebesAjuda: 'A baby under 2 pays no extra-guest fee and does not count towards the property\'s guest limit. The front desk only needs the name.', titular: 'Guest 1 · main guest', nome: 'Full name', doc: 'Document',
       passaporte: 'Passport (foreign guest)', crianca: 'Child without CPF', numPass: 'Passport number', pais: 'Country',
-      menor: 'Under 18', tel: 'Main guest mobile (WhatsApp)', eTel: 'Enter the mobile number with country code.',
+      menor: 'Under 18', tel: 'Main guest mobile (WhatsApp)', telClube: 'Mobile (WhatsApp) to receive Clube Notte news', eTel: 'Enter the mobile number with country code.',
       b3: 'Arrival', hora: 'Expected arrival time', tarde: 'After 11 p.m.', naosei: 'Not sure yet',
       carro: 'Coming by car?', nao: 'No', sim: 'Yes', placa: 'License plate', modelo: 'Model and color', obs: 'Anything we should know?',
       privT: 'Privacy',
@@ -114,6 +114,19 @@
     return s;
   }
 
+  // 24/12/2026 (ordem dele: "tire, faça"): reserva do Airbnb não pede o celular; o painel lê o telefone na página da
+  // reserva (telefones-airbnb.js). Exceção: quem marca o Clube Notte informa o celular ali embaixo, porque quer receber.
+  function doAirbnb() { var p = $('#ck-plataforma').value; return p === 'Airbnb' || (!p && /^HM[A-Z0-9]{8}$/i.test($('#ck-codigo').value.replace(/[^A-Za-z0-9]/g, ''))); }
+  function pedeCelular() { var n = $('#ck-novidades'); return !doAirbnb() || !!(n && n.checked); }
+  var telCampo = $('#ck-tel').closest('.ck-campo'), telCasa = telCampo.parentNode;
+  function ajustarCelular() {
+    var air = doAirbnb(), pede = pedeCelular(), msg = $('#ck-clube-msg');
+    if (air && msg) { if (msg.nextSibling !== telCampo) msg.parentNode.insertBefore(telCampo, msg.nextSibling); }
+    else if (telCampo.parentNode !== telCasa) telCasa.appendChild(telCampo);
+    telCampo.hidden = !pede; $('#ck-tel').required = pede;
+    var rot = telCampo.querySelector('[data-t]'); rot.setAttribute('data-t', air ? 'telClube' : 'tel'); rot.textContent = t(air ? 'telClube' : 'tel');
+  }
+
   function aplicarIdioma() {
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
     $$('[data-t]').forEach(function (el) { el.textContent = t(el.getAttribute('data-t')); });
@@ -122,6 +135,7 @@
     atualizarImovel();
     desenharHospedes();
     if (typeof desenharBebes === 'function' && $('#ck-bebes')) desenharBebes();
+    ajustarCelular();
   }
 
   // ---------- validações ----------
@@ -238,9 +252,11 @@
   });
   var novEl = $('#ck-novidades');
   if (novEl) novEl.addEventListener('change', function () { if (novEl.checked) novEl.setAttribute('data-em', new Date().toISOString()); else novEl.removeAttribute('data-em');
-    var cm = $('#ck-clube-msg'); if (cm) cm.hidden = !novEl.checked; });   // 03/11/2026: marcou, abre a mensagem do Clube
+    var cm = $('#ck-clube-msg'); if (cm) cm.hidden = !novEl.checked; ajustarCelular(); });   // 03/11/2026: marcou, abre a mensagem do Clube
   $('#ck-placa').addEventListener('input', function (e) { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, ''); });
   imovelSel.addEventListener('change', atualizarImovel);
+  $('#ck-plataforma').addEventListener('change', ajustarCelular);
+  $('#ck-codigo').addEventListener('input', ajustarCelular);
   $$('.ck-lang button').forEach(function (b) { b.addEventListener('click', function () { lang = b.getAttribute('data-lang'); aplicarIdioma(); }); });
 
   // ---------- link já preenchido ----------
@@ -315,9 +331,9 @@
       }
       hospedes.push(item);
     });
-    var tel =$('#ck-tel').value.replace(/\s+/g, ' ').trim();
+    var tel = pedeCelular() ? $('#ck-tel').value.replace(/\s+/g, ' ').trim() : '';
     var telDig = soDigitos(tel).length;
-    if (telDig < 10 || telDig > 15) falha($('#ck-tel'), t('eTel'));
+    if (pedeCelular() && (telDig < 10 || telDig > 15)) falha($('#ck-tel'), t('eTel'));
     var hora = $('#ck-hora').value;
     if (!hora) falha($('#ck-hora'), t('eHora'));
     var carro = null;
