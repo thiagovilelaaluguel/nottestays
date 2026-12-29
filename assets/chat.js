@@ -522,9 +522,9 @@
         es: ['resenas', 'opiniones', 'calificacion', 'calificaciones', 'puntuacion', 'estrellas', 'comentarios']
       },
       a: {
-        pt: 'Já são 122 avaliações com nota máxima no Airbnb e na Booking: 66 no New Time, 49 no Loft Residence e 7 no ILOA. Os studios do Loft têm o selo Preferido dos hóspedes no Airbnb. Contagem até 24/12/2026; as notas e as avaliações completas estão em cada anúncio.',
-        en: 'We have 122 top-score reviews on Airbnb and Booking: 66 for New Time, 49 for Loft Residence and 7 for ILOA. The Loft studios have the Guest Favorite badge on Airbnb. Counted up to 24/12/2026 (day/month/year); ratings and full reviews are on each listing.',
-        es: 'Ya son 122 reseñas con la nota máxima en Airbnb y Booking: 66 en New Time, 49 en Loft Residence y 7 en ILOA. Los studios del Loft tienen el sello Favorito de los huéspedes en Airbnb. Conteo hasta el 24/12/2026; las notas y las reseñas completas están en cada anuncio.'
+        pt: 'Já são 123 avaliações com nota máxima no Airbnb e na Booking: 67 no New Time, 49 no Loft Residence e 7 no ILOA. Os studios do Loft têm o selo Preferido dos hóspedes no Airbnb. Contagem até 28/12/2026; as notas e as avaliações completas estão em cada anúncio.',
+        en: 'We have 123 top-score reviews on Airbnb and Booking: 67 for New Time, 49 for Loft Residence and 7 for ILOA. The Loft studios have the Guest Favorite badge on Airbnb. Counted up to 28/12/2026 (day/month/year); ratings and full reviews are on each listing.',
+        es: 'Ya son 123 reseñas con la nota máxima en Airbnb y Booking: 67 en New Time, 49 en Loft Residence y 7 en ILOA. Los studios del Loft tienen el sello Favorito de los huéspedes en Airbnb. Conteo hasta el 28/12/2026; las notas y las reseñas completas están en cada anuncio.'
       }
     },
     {
